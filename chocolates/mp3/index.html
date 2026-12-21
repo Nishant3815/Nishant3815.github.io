@@ -165,7 +165,10 @@ function show(n){
  label.after(meter);
  function charge(amount){
   kisses+=amount;
-  meter.textContent='💋 Kissu counter · '+kisses;
+  if(last){
+   meter.style.cssText='border-radius:16px;padding:12px 20px;line-height:1.7';
+   meter.innerHTML='<small>Final ride charges</small><br>💋 '+kisses+' Kissu<br>🐻 Lots of bear hugs 🤗';
+  }else meter.textContent='💋 Kissu counter · '+kisses;
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
    meter.animate([{transform:'scale(1)'},{transform:'scale(1.08)'},{transform:'scale(1)'}],{duration:340});
   }
