@@ -363,7 +363,7 @@ function show(n){
   pause.innerHTML='Pause this ride to read<span>(Charge: 2 extra kisses 💋)</span>';
   line.before(pause);
   let start=performance.now(),pausedAt;
-  let duration=letter?25000:10000;
+  let duration=letter?(page===2?15000:25000):10000;
   function paint(){
    const elapsed=performance.now()-start;
    line.style.setProperty('--progress',Math.min(1,elapsed/duration));
